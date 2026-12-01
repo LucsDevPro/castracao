@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animais castrados · UVZ Ponta Porã</title>
+<style>
+:root{--bg:#f2f6fa;--card:#fff;--tx:#00175a;--mu:#5b6b85;--bd:#dbe4ee;--ac:#0086ce;--ac2:#f5b400;--ac3:#08aabe;--nv:#002b68;--bad:#d62839}
+@media(prefers-color-scheme:dark){:root{--bg:#07142e;--card:#0d2146;--tx:#e8f0fb;--mu:#9db0cc;--bd:#1d3763;--ac:#2eaee8;--ac2:#ffc933;--ac3:#2cc4d6;--nv:#0d2146;--bad:#ff6b7a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+body>header{background:var(--nv);border-bottom:4px solid var(--ac2)}.hd{padding:16px;max-width:1100px;margin:auto}.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}.brand img{height:56px;background:#fff;border-radius:10px;padding:6px 10px}h1{margin:0;font-size:20px;color:#fff}.brand p{margin:2px 0 0;color:#b9c9e4;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+nav button.on{background:var(--ac2);border-color:var(--ac2);color:#00175a}
+main{max-width:1100px;margin:auto;padding:16px}section{display:none}section.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}.k b{display:block;font-size:26px;line-height:1.1}.k span{color:var(--mu);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}.card h2{margin:0 0 10px;font-size:14px;color:var(--mu);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mu)}
+.bars i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}.bars em{font-style:normal;color:var(--tx);font-weight:600}
+.day{height:120px;gap:1px}.day i{background:var(--ac3)}
+.h{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;margin:6px 0;font-size:13px}.h u{height:10px;border-radius:5px;background:var(--ac);text-decoration:none}
+.don{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ring{width:130px;height:130px;border-radius:50%}.ring+div p{margin:4px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}input,select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}input{flex:1;min-width:160px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:600;cursor:pointer}
+.tag{padding:2px 8px;border-radius:999px;font-size:11px;background:var(--bd)}.bad{color:var(--bad);font-weight:600}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--mu);font-size:13px}.pg button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}
+.oc{border-left:3px solid var(--ac2);padding:6px 10px;margin:8px 0;font-size:13px;background:var(--bg);border-radius:0 8px 8px 0}.note{color:var(--mu);font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="hd"><div class="brand"><img src="logo.png" alt="Prefeitura Municipal de Ponta Porã"><div><h1>Unidade de Vigilância em Zoonoses</h1><p id="per"></p></div></div>
+<nav><button data-v="geral" class="on">Visão geral</button><button data-v="cast">Animais castrados</button></nav></div>
+</header>
+<main>
+<section id="geral" class="on">
+<div class="kpis" id="gk"></div>
+<div class="card"><h2>Castrados x não castrados</h2><div class="bars" style="height:auto;display:block"><div class="h" style="grid-template-columns:110px 1fr 50px"><span>Castrados</span><u id="b1"></u><b id="n1"></b></div><div class="h" style="grid-template-columns:110px 1fr 50px"><span>Não castrados</span><u id="b2" style="background:var(--ac2)"></u><b id="n2"></b></div></div><p style="margin:12px 0 0"><button onclick="go('cast')" style="font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:none;color:var(--ac);cursor:pointer;font-weight:600">Ver painel de animais castrados →</button></p></div>
+</section>
+<section id="cast">
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card"><h2>Castrações por mês</h2><div class="bars" id="mes"></div></div>
+<div class="card"><h2>Espécie</h2><div class="don"><div class="ring" id="ring"></div><div id="leg"></div></div></div>
+</div>
+<div class="grid">
+<div class="card" style="grid-column:1/-1"><h2>Castrações por dia de cirurgia</h2><div class="bars day" id="dia"></div></div>
+<div class="card"><h2>Local da cirurgia</h2><div id="loc"></div></div>
+<div class="card"><h2>Intercorrências e óbitos</h2><div id="oc"></div></div>
+</div>
+<div class="card"><h2>Lista de animais castrados</h2>
+<div class="tools"><input id="q" placeholder="Buscar por nome ou identificação"><select id="fe"><option value="">Todas as espécies</option></select><select id="fm"><option value="">Todos os meses</option></select></div>
+<div class="tw"><table><thead><tr><th data-k="a">Animal</th><th data-k="e">Espécie</th><th data-k="c">Identificação</th><th data-k="d">Data</th><th data-k="l">Local da cirurgia</th><th data-k="n">Ocorrência</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="pg"><span id="cnt"></span><button id="pv">‹</button><button id="nx">›</button></div></div>
+<p class="note">Fonte: listagem da UVZ (<span id="imp"></span>). CPF, endereço e nome dos responsáveis não são exibidos. Textos de ocorrência aparecem como vieram da planilha, alguns estão cortados na origem.</p>
+</section>
+</main>
+<script>
+function init(J){const D=J.rows,T=J.meta;
+const $=i=>document.getElementById(i),M=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const fd=d=>d.split('-').reverse().join('/'),cnt=(f)=>{const o={};D.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+1});return o};
+const E=x=>x.e||'Não informado',mo=x=>x.d.slice(0,7);
+window.go=function(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const ds=D.map(x=>x.d).sort();$('per').textContent='Período: '+fd(ds[0])+' a '+fd(ds[ds.length-1]);
+const tot=T.castrados+T.nao_castrados,pc=v=>(v/tot*100).toFixed(1).replace('.',',');
+$('gk').innerHTML=[[tot,'animais na listagem'],[T.castrados,'castrados'],[T.nao_castrados,'não castrados'],[pc(T.castrados)+'%','já castrados']].map(([a,b])=>`<div class="k"><b>${a}</b><span>${b}</span></div>`).join('');
+$('b1').style.width=pc(T.castrados)+'%';$('b2').style.width=pc(T.nao_castrados)+'%';$('n1').textContent=T.castrados;$('n2').textContent=T.nao_castrados;
+$('imp').textContent=T.impresso?'relatório impresso em '+T.impresso:'data do relatório não informada';
+const ce=cnt(E),n=D.length,oc=D.filter(x=>x.n||x.ob),ob=D.filter(x=>x.ob).length,dias=Object.keys(cnt(x=>x.d)).length;
+$('kpis').innerHTML=[[n,'animais castrados'],[ce.Canina||0,'cães'],[ce.Felina||0,'gatos'],[dias,'dias de cirurgia'],[(n/dias).toFixed(1).replace('.',','),'média por dia'],[oc.length,'com ocorrência'],[ob,'óbitos']].map(([a,b])=>`<div class="k"><b>${a}</b><span>${b}</span></div>`).join('');
+const cm=cnt(mo),mx=Math.max(...Object.values(cm));
+$('mes').innerHTML=Object.keys(cm).sort().map(k=>`<div><em>${cm[k]}</em><i style="height:${cm[k]/mx*100}%"></i>${M[+k.slice(5)-1]}</div>`).join('');
+const cd=cnt(x=>x.d),dk=Object.keys(cd).sort(),dm=Math.max(...Object.values(cd));
+$('dia').innerHTML=dk.map(k=>`<div title="${fd(k)}: ${cd[k]}"><i style="height:${cd[k]/dm*100}%"></i></div>`).join('');
+const col={Canina:'var(--ac)',Felina:'var(--ac2)','Não informado':'var(--bd)'};let a=0;
+$('ring').style.background='conic-gradient('+Object.keys(ce).map(k=>{const s=a;a+=ce[k]/n*100;return `${col[k]} ${s}% ${a}%`}).join(',')+')';
+$('leg').innerHTML=Object.keys(ce).map(k=>`<p><span class="dot" style="background:${col[k]}"></span>${k==='Canina'?'Cães':k==='Felina'?'Gatos':k}: <b>${ce[k]}</b> (${(ce[k]/n*100).toFixed(1).replace('.',',')}%)</p>`).join('');
+const cl=cnt(x=>x.l||'Não informado'),lm=Math.max(...Object.values(cl));
+$('loc').innerHTML=Object.entries(cl).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<div class="h"><span>${k}</span><u style="width:${v/lm*100}%"></u><b>${v}</b></div>`).join('');
+$('oc').innerHTML=oc.map(x=>`<div class="oc"><b>${x.a}</b> · ${E(x)} · ${fd(x.d)}${x.ob?' · <span class="bad">óbito</span>':''}<br>${x.n||'Sem descrição na planilha'}</div>`).join('');
+Object.keys(ce).forEach(k=>$('fe').add(new Option(k,k)));Object.keys(cm).sort().forEach(k=>$('fm').add(new Option(M[+k.slice(5)-1]+'/'+k.slice(0,4),k)));
+let sk='d',sa=1,pg=0;const P=25;
+function rows(){const q=$('q').value.toLowerCase(),e=$('fe').value,m=$('fm').value;
+return D.filter(x=>(!q||(x.a+' '+x.c).toLowerCase().includes(q))&&(!e||E(x)===e)&&(!m||mo(x)===m)).sort((x,y)=>(x[sk]>y[sk]?1:x[sk]<y[sk]?-1:0)*sa)}
+function draw(){const r=rows(),t=Math.max(1,Math.ceil(r.length/P));pg=Math.min(pg,t-1);
+$('tb').innerHTML=r.slice(pg*P,pg*P+P).map(x=>`<tr><td>${x.a}</td><td><span class="tag">${E(x)}</span></td><td>${x.c||'—'}</td><td>${fd(x.d)}</td><td>${x.l||'—'}</td><td>${x.ob?'<span class="bad">óbito</span>':x.n?'sim':'—'}</td></tr>`).join('');
+$('cnt').textContent=r.length+' animais · pág. '+(pg+1)+'/'+t;$('pv').disabled=pg==0;$('nx').disabled=pg>=t-1}
+['q','fe','fm'].forEach(i=>$(i).oninput=()=>{pg=0;draw()});
+$('pv').onclick=()=>{pg--;draw()};$('nx').onclick=()=>{pg++;draw()};
+document.querySelectorAll('th').forEach(h=>h.onclick=()=>{sa=sk===h.dataset.k?-sa:1;sk=h.dataset.k;draw()});draw();}
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(init).catch(()=>{document.querySelector("main").innerHTML="<p>Não foi possível carregar data.json. Abra o site pelo endereço do GitHub Pages.</p>"});
+</script>
+</body>
+</html>
