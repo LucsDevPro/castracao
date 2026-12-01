@@ -4,4 +4,4 @@ A planilha fica no Google Drive (não vai para este repositório). A cada hora, 
 
 Configuração única: Settings → Secrets and variables → Actions → New repository secret, nome `PLANILHA_ID`, valor = o código do link do Drive (o trecho entre `/d/` e `/edit`).
 
-CPF, endereço e nome do responsável nunca entram no `data.json`.
+CPF e endereço nunca entram no `data.json`.

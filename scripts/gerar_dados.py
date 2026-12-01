@@ -1,4 +1,4 @@
-"""Lê a planilha mais recente de planilha/ e gera data.json (sem CPF, endereço ou nome do responsável)."""
+"""Lê a planilha mais recente de planilha/ e gera data.json (sem CPF e endereço)."""
 import glob, json, os, re, subprocess
 import pandas as pd
 
@@ -31,7 +31,7 @@ hdr = next(i for i in range(len(df)) if any(s(v).upper().startswith('ANIMAL') fo
 col = {}
 for j, v in enumerate(df.iloc[hdr]):
     v = s(v).upper()
-    for k in ['ANIMAL','ESPÉCIE','IDENTIFICAÇÃO','SUBMETIDO','DATA','LOCAL DA CIRURGIA','TIPO DA INTERCORRÊNCIA','CONSIDERAÇÕES','DESCRIÇÃO DA INTERCORRÊNCIA','HOUVE ÓBITO']:
+    for k in ['RESPONSÁVEL','ANIMAL','ESPÉCIE','IDENTIFICAÇÃO','SUBMETIDO','DATA','LOCAL DA CIRURGIA','TIPO DA INTERCORRÊNCIA','CONSIDERAÇÕES','DESCRIÇÃO DA INTERCORRÊNCIA','HOUVE ÓBITO']:
         if v.startswith(k) and k not in col: col[k] = j
 
 imp = re.findall(r'Impresso por .*?(\d{2}/\d{2}/\d{4} \d{2}:\d{2})', ' '.join(s(x) for x in df.values.ravel()))
@@ -44,9 +44,10 @@ for i in range(hdr+1, len(df)):
     d = s(r[col['DATA']])
     iso = '-'.join(reversed(d.split('/'))) if re.fullmatch(r'\d{2}/\d{2}/\d{4}', d) else (d[:10] if re.match(r'\d{4}-\d{2}-\d{2}', d) else '')
     nota = ' '.join(x for x in [s(r[col['TIPO DA INTERCORRÊNCIA']]), s(r[col['CONSIDERAÇÕES']]), s(r[col['DESCRIÇÃO DA INTERCORRÊNCIA']])] if x)
-    rows.append(dict(a=s(r[col['ANIMAL']]), e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, l=s(r[col['LOCAL DA CIRURGIA']]), n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
+    rows.append(dict(a=s(r[col['ANIMAL']]), t=s(r[col['RESPONSÁVEL']]) if 'RESPONSÁVEL' in col else '', e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
 
-rows = [x for x in rows if x['d']]
+rows = sorted([x for x in rows if x['d']], key=lambda x: x['a'].lower())
+rows.sort(key=lambda x: x['d'], reverse=True)
 out = dict(meta=dict(castrados=len(rows), nao_castrados=nao, impresso=imp[-1] if imp else ''), rows=rows)
 json.dump(out, open('data.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
 print(arq, len(rows), nao)

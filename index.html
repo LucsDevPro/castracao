@@ -31,19 +31,19 @@ main{padding:12px 28px 32px}section{display:none}section.on{display:block}
 </style></head><body><div class="app">
 <aside><div class="lg"><img src="logo.png" alt="Prefeitura Municipal de Ponta Porã"></div>
 <nav><button data-v="geral" class="on">◧ Visão geral</button><button data-v="cast">◉ Animais castrados</button></nav>
-<div class="sf">Unidade de Vigilância em Zoonoses<br>Dados anonimizados: sem CPF, endereço ou nome do tutor.</div></aside>
+<div class="sf">Unidade de Vigilância em Zoonoses<br>Dados sem CPF e endereço.</div></aside>
 <div class="mw"><div class="top"><div><h1 id="ttl">Visão geral</h1><div class="sub">Programa de castração · UVZ Ponta Porã</div></div><div class="pill" id="per"></div></div>
 <main>
 <section id="geral" class="on"><div class="c w12"><div class="hero"><div id="gauge"></div><div><h2 style="font-size:18px;margin-bottom:6px">Situação da listagem</h2><p class="d" id="gtx"></p><div class="kp" id="gk" style="margin:12px 0"></div><button class="btn p" onclick="go('cast')">Abrir painel de animais castrados →</button></div></div></div></section>
 <section id="cast">
-<div class="fb"><select id="fm"><option value="">Todos os meses</option></select><select id="fe"><option value="">Cães e gatos</option><option value="Canina">Cães</option><option value="Felina">Gatos</option></select><input id="q" placeholder="Buscar animal ou identificação…"><button id="cl">Limpar filtros</button></div>
+<div class="fb"><select id="fm"><option value="">Todos os meses</option></select><select id="fe"><option value="">Cães e gatos</option><option value="Canina">Cães</option><option value="Felina">Gatos</option></select><input id="q" placeholder="Buscar animal, tutor ou identificação…"><button id="cl">Limpar filtros</button></div>
 <div class="kp" id="kp"></div><div class="in" id="in"></div>
 <div class="g"><div class="c w8"><h2>Evolução acumulada de castrações</h2><p class="d">Total de animais castrados ao longo do período</p><div id="ar"></div></div>
 <div class="c"><h2>Espécie</h2><p class="d">Clique para filtrar</p><div id="dn"></div></div></div>
 <div class="g"><div class="c w8"><h2>Castrações por mês</h2><p class="d">Clique em uma coluna para filtrar o mês</p><div id="ms"></div></div>
 <div class="c"><h2>Dia da semana</h2><p class="d">Concentração das cirurgias</p><div id="wd"></div></div></div>
-<div class="g"><div class="c"><h2>Local da cirurgia</h2><p class="d">Região da incisão registrada</p><div id="lc"></div></div><div class="c w8"><h2>Intercorrências e óbitos</h2><p class="d">Registros com observação ou óbito</p><div id="oc"></div></div></div>
-<div class="c"><h2>Animais castrados</h2><p class="d" id="cnt"></p><div class="tw"><table><thead><tr><th data-k="a">Animal</th><th data-k="e">Espécie</th><th data-k="c">Identificação</th><th data-k="d">Data</th><th data-k="l">Local da cirurgia</th><th data-k="n">Ocorrência</th></tr></thead><tbody id="tb"></tbody></table></div><div class="pg"><button id="pv">‹ Anterior</button><button id="nx">Próxima ›</button></div></div>
+<div class="g"><div class="c w12"><h2>Intercorrências e óbitos</h2><p class="d">Registros com observação ou óbito</p><div id="oc"></div></div></div>
+<div class="c"><h2>Animais castrados</h2><p class="d" id="cnt"></p><div class="tw"><table><thead><tr><th data-k="a">Animal</th><th data-k="t">Tutor</th><th data-k="e">Espécie</th><th data-k="c">Identificação</th><th data-k="d">Data</th><th data-k="n">Ocorrência</th></tr></thead><tbody id="tb"></tbody></table></div><div class="pg"><button id="pv">‹ Anterior</button><button id="nx">Próxima ›</button></div></div>
 <p class="nt" id="imp"></p></section></main></div></div>
 <script>
 const $=i=>document.getElementById(i),MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -63,7 +63,7 @@ $('gauge').innerHTML=`<svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x
 $('gtx').textContent=`De ${tot} animais na listagem, ${T.castrados} já foram castrados e ${T.nao_castrados} ainda aguardam a cirurgia.`;
 $('gk').innerHTML=K('Na listagem',tot,'animais','#002b68')+K('Castrados',T.castrados,pc(T.castrados,tot),'#0086ce')+K('Não castrados',T.nao_castrados,pc(T.nao_castrados,tot),'#f5b400');
 Object.keys(grp(D,x=>x.d.slice(0,7))).sort().forEach(k=>$('fm').add(new Option(ml(k),k)));
-const rows=(q)=>D.filter(x=>(!S.e||x.e===S.e)&&(!S.m||x.d.slice(0,7)===S.m)&&(!q||(x.a+' '+x.c).toLowerCase().includes(q)));
+const rows=(q)=>D.filter(x=>(!S.e||x.e===S.e)&&(!S.m||x.d.slice(0,7)===S.m)&&(!q||(x.a+' '+x.c+' '+x.t).toLowerCase().includes(q)));
 function render(){const R=rows(''),n=R.length,ce=grp(R,E),days=grp(R,x=>x.d),nd=Object.keys(days).length,oc=R.filter(x=>x.n||x.ob),ob=R.filter(x=>x.ob).length;
 $('kp').innerHTML=K('Castrados',n,pc(n,tot)+' da listagem','#0086ce')+K('Cães',ce.Canina||0,pc(ce.Canina||0,n)+' do filtro','#002b68')+K('Gatos',ce.Felina||0,pc(ce.Felina||0,n)+' do filtro','#f5b400')+K('Média por dia',nd?(n/nd).toFixed(1).replace('.',','):'0',nd+' dias de cirurgia','#08aabe')+K('Ocorrências',oc.length,pc(oc.length,n)+' dos animais','#d9822b')+K('Óbitos',ob,pc(ob,n)+' dos animais','#d62839');
 const bd=tp(days),bm=tp(grp(R,x=>x.d.slice(0,7))),bw=tp(grp(R,x=>WD[new Date(x.d+'T12:00').getDay()]));
@@ -80,11 +80,11 @@ $('dn').innerHTML=`<svg viewBox="0 0 140 140" style="max-width:190px;margin:auto
 const Rm=D.filter(x=>!S.e||x.e===S.e),cm=grp(Rm,x=>x.d.slice(0,7)),mk=Object.keys(cm).sort(),mm=Math.max(1,...Object.values(cm)),bw2=500/Math.max(mk.length,1);
 $('ms').innerHTML=`<svg viewBox="0 0 520 200">${mk.map((k,i)=>{const h=cm[k]/mm*140,x=10+i*bw2+bw2*.15,w=bw2*.7;return `<g class="col" data-m="${k}"><rect x="${x}" y="${160-h}" width="${w}" height="${h}" rx="6" fill="${S.m&&S.m!==k?'#c5d3ea':'url(#bg2)'}"><title>${ml(k)}: ${cm[k]}</title></rect><text x="${x+w/2}" y="${154-h}" text-anchor="middle" style="font-weight:700;fill:#0b1f4d">${cm[k]}</text><text x="${x+w/2}" y="182" text-anchor="middle">${ml(k)}</text></g>`}).join('')}<defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08aabe"/><stop offset="1" stop-color="#0086ce"/></linearGradient></defs></svg>`;
 const cw=grp(R,x=>WD[new Date(x.d+'T12:00').getDay()]),wo={};[1,2,3,4,5,6,0].forEach(i=>{if(cw[WD[i]])wo[WD[i]]=cw[WD[i]]});$('wd').innerHTML=hb(wo);
-$('lc').innerHTML=hb(grp(R,x=>x.l||'Não informado'));
-$('oc').innerHTML=oc.map(x=>`<div class="oc"><b>${x.a}</b> · ${E(x)} · ${fd(x.d)}${x.ob?' · <span class="rd">óbito</span>':''}<br>${x.n||'Sem descrição na planilha'}</div>`).join('')||'<p class="d">Nenhum registro no filtro atual.</p>';
+
+$('oc').innerHTML=oc.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="oc"><b>${x.a}</b>${x.t?' (tutor: '+x.t+')':''} · ${E(x)} · ${fd(x.d)}${x.ob?' · <span class="rd">óbito</span>':''}<br>${x.n||'Sem descrição na planilha'}</div>`).join('')||'<p class="d">Nenhum registro no filtro atual.</p>';
 table()}
 function table(){const q=S.q.toLowerCase(),R=rows(q).sort((x,y)=>(x[S.sk]>y[S.sk]?1:x[S.sk]<y[S.sk]?-1:0)*S.sa),t=Math.max(1,Math.ceil(R.length/P));S.pg=Math.min(S.pg,t-1);
-$('tb').innerHTML=R.slice(S.pg*P,S.pg*P+P).map(x=>`<tr><td><b>${x.a}</b></td><td><span class="tg ${x.e||'N'}">${E(x)}</span></td><td>${x.c||'—'}</td><td>${fd(x.d)}</td><td>${x.l||'—'}</td><td>${x.ob?'<span class="rd">óbito</span>':x.n?'registrada':'—'}</td></tr>`).join('');
+$('tb').innerHTML=R.slice(S.pg*P,S.pg*P+P).map(x=>`<tr><td><b>${x.a}</b></td><td>${x.t||'—'}</td><td><span class="tg ${x.e||'N'}">${E(x)}</span></td><td>${x.c||'—'}</td><td>${fd(x.d)}</td><td>${x.ob?'<span class="rd">óbito</span>':x.n?'registrada':'—'}</td></tr>`).join('');
 $('cnt').textContent=R.length+' animais · página '+(S.pg+1)+' de '+t;$('pv').disabled=S.pg==0;$('nx').disabled=S.pg>=t-1}
 $('fm').onchange=e=>{S.m=e.target.value;S.pg=0;render()};$('fe').onchange=e=>{S.e=e.target.value;S.pg=0;render()};$('q').oninput=e=>{S.q=e.target.value;S.pg=0;table()};
 $('cl').onclick=()=>{S.m=S.e=S.q='';$('fm').value=$('fe').value=$('q').value='';S.pg=0;render()};
