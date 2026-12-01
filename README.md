@@ -1,5 +1,7 @@
 # Painel de animais castrados · UVZ Ponta Porã
 
-Para atualizar o site: abra a pasta `planilha/`, apague a planilha antiga e envie a nova (Add file → Upload files). Em cerca de 1 minuto o site é atualizado sozinho.
+A planilha fica no Google Drive (não vai para este repositório). A cada hora, e quando você clicar em Actions → Atualizar dados → Run workflow, o GitHub baixa a planilha, gera `data.json` e o site atualiza.
 
-O site mostra apenas animais, espécie, identificação, data e local da cirurgia e ocorrências. CPF, endereço e nome do responsável nunca vão para o site (`data.json`).
+Configuração única: Settings → Secrets and variables → Actions → New repository secret, nome `PLANILHA_ID`, valor = o código do link do Drive (o trecho entre `/d/` e `/edit`).
+
+CPF, endereço e nome do responsável nunca entram no `data.json`.

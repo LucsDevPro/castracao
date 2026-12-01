@@ -1,8 +1,10 @@
 name: Atualizar dados
 on:
-  push:
-    paths: ['planilha/**', 'scripts/**']
+  schedule:
+    - cron: '0 * * * *'
   workflow_dispatch:
+  push:
+    paths: ['scripts/**']
 permissions:
   contents: write
 jobs:
@@ -10,11 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install pandas openpyxl xlrd
       - run: python scripts/gerar_dados.py
+        env:
+          PLANILHA_ID: ${{ secrets.PLANILHA_ID }}
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
