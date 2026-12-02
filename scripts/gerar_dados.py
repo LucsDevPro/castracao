@@ -26,6 +26,13 @@ else:
 try: df = pd.read_excel(arq, header=None, engine='openpyxl')
 except Exception: df = pd.read_excel(arq, header=None, engine='xlrd')
 
+PART = {'de','da','do','das','dos','e','di','du','del','la','las','los'}
+def abrev(nome):
+    """Primeiro nome por extenso + iniciais dos demais nomes (ex.: MARIA JOSE DA SILVA -> Maria J. S.)."""
+    p = [w for w in re.sub(r'\s+', ' ', nome or '').strip().split(' ') if w]
+    if not p: return ''
+    return ' '.join([p[0].capitalize()] + [w[0].upper() + '.' for w in p[1:] if w.lower() not in PART])
+
 s = lambda v: '' if pd.isna(v) else re.sub(r'\s+', ' ', str(v)).strip()
 hdr = next(i for i in range(len(df)) if any(s(v).upper().startswith('ANIMAL') for v in df.iloc[i]) and any(s(v).upper().startswith('SUBMETIDO') for v in df.iloc[i]))
 col = {}
@@ -46,7 +53,7 @@ for i in range(hdr+1, len(df)):
     nota = ' '.join(x for x in [s(r[col['TIPO DA INTERCORRÊNCIA']]), s(r[col['CONSIDERAÇÕES']]), s(r[col['DESCRIÇÃO DA INTERCORRÊNCIA']])] if x)
     ident = (s(r[col['CPF']]) if 'CPF' in col else '') or (s(r[col['RESPONSÁVEL']]).upper() if 'RESPONSÁVEL' in col else '')
     k = tid.setdefault(ident, len(tid)+1) if ident else 0  # número anônimo do tutor (o CPF nunca sai daqui)
-    rows.append(dict(k=k, a=s(r[col['ANIMAL']]), t=s(r[col['RESPONSÁVEL']]) if 'RESPONSÁVEL' in col else '', e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
+    rows.append(dict(k=k, a=s(r[col['ANIMAL']]), t=abrev(s(r[col['RESPONSÁVEL']])) if 'RESPONSÁVEL' in col else '', e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
 
 sd = sum(1 for x in rows if not x['d'])  # registros sem data válida (ficam fora do painel)
 rows = sorted([x for x in rows if x['d']], key=lambda x: x['a'].lower())
