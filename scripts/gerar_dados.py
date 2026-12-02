@@ -31,23 +31,30 @@ hdr = next(i for i in range(len(df)) if any(s(v).upper().startswith('ANIMAL') fo
 col = {}
 for j, v in enumerate(df.iloc[hdr]):
     v = s(v).upper()
-    for k in ['RESPONSÁVEL','ANIMAL','ESPÉCIE','IDENTIFICAÇÃO','SUBMETIDO','DATA','LOCAL DA CIRURGIA','TIPO DA INTERCORRÊNCIA','CONSIDERAÇÕES','DESCRIÇÃO DA INTERCORRÊNCIA','HOUVE ÓBITO']:
+    for k in ['CPF','RESPONSÁVEL','ANIMAL','ESPÉCIE','IDENTIFICAÇÃO','SUBMETIDO','DATA','LOCAL DA CIRURGIA','TIPO DA INTERCORRÊNCIA','CONSIDERAÇÕES','DESCRIÇÃO DA INTERCORRÊNCIA','HOUVE ÓBITO']:
         if v.startswith(k) and k not in col: col[k] = j
 
 imp = re.findall(r'Impresso por .*?(\d{2}/\d{2}/\d{4} \d{2}:\d{2})', ' '.join(s(x) for x in df.values.ravel()))
-rows, nao = [], 0
+rows, tid = [], {}
 for i in range(hdr+1, len(df)):
     r = df.iloc[i]; sub = s(r[col['SUBMETIDO']]).upper()
     if not s(r[col['ANIMAL']]) or sub not in ('SIM','NÃO','NAO'): continue
-    if sub != 'SIM': nao += 1; continue
+    if sub != 'SIM': continue
     esp = {'Gato':'Felina','Cão':'Canina'}.get(s(r[col['ESPÉCIE']]), s(r[col['ESPÉCIE']]))
     d = s(r[col['DATA']])
     iso = '-'.join(reversed(d.split('/'))) if re.fullmatch(r'\d{2}/\d{2}/\d{4}', d) else (d[:10] if re.match(r'\d{4}-\d{2}-\d{2}', d) else '')
     nota = ' '.join(x for x in [s(r[col['TIPO DA INTERCORRÊNCIA']]), s(r[col['CONSIDERAÇÕES']]), s(r[col['DESCRIÇÃO DA INTERCORRÊNCIA']])] if x)
-    rows.append(dict(a=s(r[col['ANIMAL']]), t=s(r[col['RESPONSÁVEL']]) if 'RESPONSÁVEL' in col else '', e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
+    ident = (s(r[col['CPF']]) if 'CPF' in col else '') or (s(r[col['RESPONSÁVEL']]).upper() if 'RESPONSÁVEL' in col else '')
+    k = tid.setdefault(ident, len(tid)+1) if ident else 0  # número anônimo do tutor (o CPF nunca sai daqui)
+    rows.append(dict(k=k, a=s(r[col['ANIMAL']]), t=s(r[col['RESPONSÁVEL']]) if 'RESPONSÁVEL' in col else '', e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
 
 rows = sorted([x for x in rows if x['d']], key=lambda x: x['a'].lower())
 rows.sort(key=lambda x: x['d'], reverse=True)
-out = dict(meta=dict(castrados=len(rows), nao_castrados=nao, impresso=imp[-1] if imp else ''), rows=rows)
-json.dump(out, open('data.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
-print(arq, len(rows), nao)
+out = dict(meta=dict(castrados=len(rows), impresso=imp[-1] if imp else ''), rows=rows)
+novo = json.dumps(out, ensure_ascii=False, separators=(',',':'))
+ant = open('data.json', encoding='utf-8').read() if os.path.exists('data.json') else ''
+if novo != ant or not os.path.exists('relatorio/relatorio-castracoes-uvz.pdf'):
+    open('data.json', 'w', encoding='utf-8').write(novo)
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relatorios; relatorios.gerar(out)
+print(arq, len(rows))
