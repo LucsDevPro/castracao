@@ -127,9 +127,11 @@ def pdf(A, R, path, logo):
     E += [kt, Paragraph('Castrações por mês', h2), graf([f'{MES[int(m[5:])-1]}/{m[2:4]}' for m, _ in A['mes']], [v for _, v in A['mes']])]
     E += [tab([['Mês', 'Castrações', '% do total']] + [[f'{MES[int(m[5:])-1]}/{m[:4]}', v, f'{v/n*100:.1f}%'.replace('.', ',')] for m, v in A['mes']], [40*mm, 35*mm, 35*mm])]
     E += [Paragraph('Castrações por semana', h2), graf([a.strftime('%d/%m') for a, _ in A['sem']], [sum(c) for _, c in A['sem']])]
-    E += [Paragraph('Distribuição por dia da semana e espécie', h2)]
-    E += [tab([['Dia da semana'] + DIA, ['Castrações'] + [A['sem_dia'][i] for i in range(7)]], [30*mm] + [18*mm]*7), Spacer(1, 6),
-          tab([['Espécie', 'Animais', '%']] + [[('Cães' if e == 'Canina' else 'Gatos' if e == 'Felina' else e), v, f'{v/n*100:.1f}%'.replace('.', ',')] for e, v in A['esp'].most_common()], [40*mm, 30*mm, 30*mm])]
+    pc_ = lambda v: f'{v/n*100:.1f}%'.replace('.', ',')
+    te = tab([['Espécie', 'Animais', '%']] + [[('Cães' if e == 'Canina' else 'Gatos' if e == 'Felina' else e), v, pc_(v)] for e, v in A['esp'].most_common()], [32*mm, 24*mm, 22*mm])
+    td = tab([['Dia da semana', 'Castrações', '%']] + [[DIA[i], A['sem_dia'][i], pc_(A['sem_dia'][i])] for i in range(7)], [32*mm, 24*mm, 22*mm])
+    ot = Table([[te, td]], colWidths=[88*mm, 88*mm]); ot.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'), ('LEFTPADDING', (0,0), (-1,-1), 0)]))
+    E += [Paragraph('Distribuição por espécie e dia da semana', h2), ot]
     E += [Paragraph(f'Tutores com 2 ou mais animais ({len(A["tut"])} de {A["tut_total"]} tutores · {sum(t["n"] for t in A["tut"])} animais)', h2),
           tab([['Tutor', 'Animais', 'Cães', 'Gatos', 'Primeira', 'Última']] + [[Paragraph(t['nome'], sm), t['n'], t['c'], t['g'], br(dd(t['p'])), br(dd(t['u']))] for t in A['tut'][:15]], [78*mm, 18*mm, 15*mm, 15*mm, 22*mm, 22*mm]),
           Paragraph('Lista completa dos tutores na planilha Excel.', sm)]
