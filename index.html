@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet"><title>Painel de Castração · UVZ Ponta Porã</title>
 <script>try{if(localStorage.th==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><style>button.pill{font:inherit;font-size:12px;cursor:pointer;color:var(--tx)}:root{--gr:#0b1f4d1a;--bg:#eef3fa;--tx:#0b1f4d;--mu:#5d6f94;--ln:#0b1f4d1a;--ln2:#0b1f4d0f;--gl:#ffffffb8;--tl:#08aabe;--lk:#0086ce;--gd:#f5b400;--rd:#d62839;--au1:#0086ce30;--au2:#08aabe2e;--au3:#6a4cff1f;--au4:#f5b40033;--gridl:#0b1f4d0a;--cu:#0086ce1c;--c1:#ffffffef;--c2:#ffffffb3;--sd:#0b1f4d33;--ts:none;--sp:#0086ce1f;--tr:#0b1f4d14;--hv:#0b1f4d0d;--st:#0b1f4d;--asd:linear-gradient(180deg,#00175a,#002b68);--am:#b9c9e8;--h1a:#00175a;--h1b:#0086ce;--h1c:#08aabe;--opb:#fff;--cb:#0086ce1f;--cc:#0067a3;--fb2:#f5b4002e;--fc:#8a6500;--inb:linear-gradient(135deg,#00175a,#002b68)}
 [data-theme=dark]{--gr:#ffffff1f;--bg:#050b1f;--tx:#eaf1ff;--mu:#9db0d3;--ln:#ffffff1a;--ln2:#ffffff0f;--gl:#ffffff0d;--tl:#08d0e6;--lk:#08d0e6;--gd:#ffc933;--rd:#ff4d6a;--au1:#0086ce66;--au2:#08aabe4d;--au3:#6a4cff40;--au4:#f5b4002b;--gridl:#ffffff09;--cu:#08d0e638;--c1:#ffffff14;--c2:#ffffff06;--sd:#000c;--ts:0 0 28px var(--c);--sp:#08d0e630;--tr:#ffffff14;--hv:#ffffff1a;--st:#fff;--asd:linear-gradient(180deg,#0a1a4a99,#04102e99);--am:#9db0d3;--h1a:#fff;--h1b:#7ee8f7;--h1c:#ffd45e;--opb:#0b1a3d;--cb:#2ea8ff26;--cc:#86ccff;--fb2:#ffc93326;--fc:#ffd96e;--inb:linear-gradient(135deg,#0086ce40,#08d0e60f)}
@@ -80,12 +80,17 @@ a.btn{text-decoration:none;display:inline-block;padding:10px 18px;font-weight:60
 .rb{height:8px;background:#e8eef7;border-radius:4px;min-width:120px}.rb i{display:block;height:100%;background:#0086ce;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rp .annex{display:none}.rp.anx .annex{display:block}.tw2{overflow-x:auto}
 @media(max-width:720px){.rp{padding:16px}.rp table{display:table}.rp thead{display:table-header-group}.rp tbody{display:table-row-group}.rp tr{display:table-row;margin:0;border:0;background:none;border-radius:0}.rp td{display:table-cell;text-align:left;white-space:nowrap}.rp td:before{content:none}.hb.w{grid-template-columns:110px 1fr 30px}}
 @media print{aside,.top,.noprint,#cur,#tt,body:before,body:after{display:none!important}body{background:#fff!important}.app{display:block}main{padding:0!important}section{display:none!important}#rel{display:block!important}.rp{box-shadow:none;border:0;padding:0;max-width:none;border-radius:0}.rp tr{break-inside:avoid}.rp h3{break-after:avoid}.rp .tw2{overflow:visible}@page{size:A4;margin:14mm}}
+
+#st:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--sc,#8aa0c4)}#st.ok{--sc:#3df5a0}#st.warn{--sc:#f5b400}#st.err{--sc:#d62839}
+.alert{margin:0 0 14px;padding:12px 16px;border-radius:12px;font-size:13px;background:var(--gl);color:var(--tx);border:1px solid var(--ln);border-left:4px solid var(--gd);backdrop-filter:blur(10px)}.alert.err{border-left-color:var(--rd)}
+[data-pk]{cursor:pointer}.k.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 20px 60px -20px var(--c)}.k span{line-height:1.3;display:block;min-height:2.6em}td.pn{white-space:normal;min-width:240px;font-size:12px}
+@media print{.alert,#st{display:none!important}}
 </style></head><body><div id="cur"></div><div id="tt"></div><div class="app">
 <aside><div class="lg"><img src="logo.png" alt="Prefeitura Municipal de Ponta Porã"></div>
-<nav><button data-v="cast" class="on">◉ Animais castrados</button><button data-v="tut">◎ Tutores</button><button data-v="rel">▤ Relatório</button></nav>
+<nav><button data-v="cast" class="on">◉ Animais castrados</button><button data-v="tut">◎ Tutores</button><button data-v="pen">◇ Pendências</button><button data-v="rel">▤ Relatório</button></nav>
 <div class="sf">UVZ · Unidade de Vigilância em Zoonoses<br>Dados sem CPF e endereço.</div></aside>
-<div class="mw"><div class="top"><div><div class="eb">Prefeitura Municipal de Ponta Porã</div><h1 id="ttl">Animais castrados</h1><div class="sub">Programa de castração · UVZ · Unidade de Vigilância em Zoonoses</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="pill" id="per"></div><button class="pill" id="th"></button></div></div>
-<main>
+<div class="mw"><div class="top"><div><div class="eb">Prefeitura Municipal de Ponta Porã</div><h1 id="ttl">Animais castrados</h1><div class="sub">Programa de castração · UVZ · Unidade de Vigilância em Zoonoses</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="pill" id="per"></div><div class="pill" id="st" hidden></div><button class="pill" id="th"></button></div></div>
+<main><div class="alert" id="al" hidden></div>
 
 <section id="cast" class="on">
 <div class="fb"><select id="fm" aria-label="Mês"><option value="">Todos os meses</option></select><select id="fe" aria-label="Espécie"><option value="">Cães e gatos</option><option value="Canina">Cães</option><option value="Felina">Gatos</option></select><button id="cl">Limpar filtros</button></div>
@@ -107,6 +112,11 @@ a.btn{text-decoration:none;display:inline-block;padding:10px 18px;font-weight:60
 <div class="tf"><input id="tq" type="search" placeholder="Buscar tutor…"><select id="tm" aria-label="Mínimo de animais"><option value="2">2 ou mais animais</option><option value="3">3 ou mais animais</option><option value="5">5 ou mais animais</option><option value="10">10 ou mais animais</option></select></div>
 <div id="tch"></div></div>
 <div class="c tbl"><h2>Lista de tutores</h2><p class="d" id="tcnt"></p><div class="tw"><table><thead><tr><th>Tutor</th><th>Animais</th><th>Cães</th><th>Gatos</th><th>Primeira</th><th>Última</th><th>Animais castrados</th></tr></thead><tbody id="tbt"></tbody></table></div></div></section>
+<section id="pen"><div class="kp" id="pk"></div>
+<div class="c tbl"><h2>Pendências de cadastro</h2><p class="d" id="pcnt"></p>
+<div class="tf"><input id="pq" type="search" placeholder="Buscar animal, tutor ou identificação…"><select id="pf" aria-label="Tipo de pendência"><option value="">Todas as pendências</option></select><button id="pcsv">Baixar CSV</button></div>
+<div class="tw"><table><thead><tr><th>Pendência</th><th>Animal</th><th>Tutor</th><th>Espécie</th><th>Identificação</th><th>Data</th></tr></thead><tbody id="pb"></tbody></table></div>
+<p class="nt">Para corrigir, ajuste a planilha no Drive: o painel atualiza sozinho em até 1 hora.</p></div></section>
 <section id="rel"><div class="c w12 noprint" style="margin-bottom:14px"><h2>Relatório de castrações</h2><p class="d">Relatório completo da UVZ. Baixe em PDF ou Excel, ou imprima direto desta página.</p>
 <div class="tf" style="margin:0"><a class="btn p" href="relatorio/relatorio-castracoes-uvz.pdf" download>Baixar PDF</a><a class="btn p" href="relatorio/relatorio-castracoes-uvz.xlsx" download>Baixar Excel</a><button class="btn" id="prt">Imprimir</button><label><input type="checkbox" id="anx"> Incluir a relação de animais</label></div></div>
 <article class="rp" id="rp"></article></section>
@@ -119,7 +129,7 @@ const ml=k=>MS[+k.slice(5)-1]+'/'+k.slice(2,4);
 const mon=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-(t.getDay()+6)%7);return t.toLocaleDateString('sv')};
 const tc=s=>(s||'').toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(De|Da|Do|Das|Dos|E)(?=\s)/g,w=>w.toLowerCase());
 const K=(t,v,s,c)=>{const q=String(v),nm=/^\d+(,\d+)?$/.test(q);return `<div class="k" style="--c:${c}"><span>${t}</span><b${nm?` data-n="${q.replace(",",".")}" data-d="${q.includes(",")?1:0}"`:""}>${v}</b><small>${s}</small></div>`};
-window.go=v=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=({cast:'Animais castrados',tut:'Tutores com vários animais',rel:'Relatório de castrações'})[v];fx()};
+window.go=v=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=({cast:'Animais castrados',tut:'Tutores com vários animais',pen:'Pendências de cadastro',rel:'Relatório de castrações'})[v];fx()};
 document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 const hb=o=>{const m=Math.max(1,...Object.values(o));return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${k}</span><i><u style="width:${v/m*100}%"></u></i><b>${v}</b></div>`).join('')||'<p class="d">Sem dados</p>'};
 function init(J){const D=J.rows,T=J.meta,S={m:'',e:'',q:'',pg:0,sk:'d',sa:-1,o:'',ch:'',d1:'',d2:'',pp:15,w:''};
@@ -184,7 +194,24 @@ $('rp').innerHTML=`<header class="rh"><img src="logo.png" alt="Prefeitura Munici
 <div class="annex"><h3>Anexo · Relação de animais castrados</h3>${tb(['Animal','Tutor','Espécie','Identificação','Data'],D.map(x=>[tc(x.a),tc(x.t),E(x),x.c||'—',fd(x.d)]))}</div><p class="rs" style="margin-top:18px">Dados sem CPF e endereço · Fonte: registros de castração da UVZ.</p>`}
 $('anx').onchange=e=>$('rp').classList.toggle('anx',e.target.checked);$('prt').onclick=()=>window.print();
 let dk0=false;addEventListener('beforeprint',()=>{const r=document.documentElement;dk0=r.dataset.theme==='dark';delete r.dataset.theme});addEventListener('afterprint',()=>{if(dk0)document.documentElement.dataset.theme='dark'});
-render();tutRender();repRender()}
+const CK=[['id','Sem identificação (microchip)'],['idlen','Identificação fora do padrão de 15 dígitos'],['iddup','Identificação repetida em mais de um animal'],['esp','Espécie não informada'],['tut','Tutor não informado'],['obsd','Óbito sem descrição'],['dup','Possível registro duplicado (mesmo animal, tutor e data)']],CL=Object.fromEntries(CK);
+const cc=grp(D.filter(x=>x.c),x=>x.c),cdp=grp(D,x=>x.a.toLowerCase()+'|'+(x.k||x.t)+'|'+x.d),PEN=[];
+D.forEach(x=>{const f=[];if(!x.c)f.push('id');else if(!/^\d{15}$/.test(x.c))f.push('idlen');if(x.c&&cc[x.c]>1)f.push('iddup');if(!x.e)f.push('esp');if(!x.t)f.push('tut');if(x.ob&&!x.n)f.push('obsd');if(cdp[x.a.toLowerCase()+'|'+(x.k||x.t)+'|'+x.d]>1)f.push('dup');f.forEach(k=>PEN.push({k,x}))});
+CK.forEach(([k,l])=>$('pf').add(new Option(l,k)));let pk='';
+function penList(){const q=$('pq').value.toLowerCase();return PEN.filter(p=>(!pk||p.k===pk)&&(!q||(p.x.a+' '+p.x.t+' '+p.x.c).toLowerCase().includes(q))).sort((a,b)=>CK.findIndex(c=>c[0]===a.k)-CK.findIndex(c=>c[0]===b.k)||b.x.d.localeCompare(a.x.d))}
+function penRender(){const u=new Set(PEN.map(p=>p.x)).size,ck=grp(PEN,p=>p.k),sd=T.sem_data||0;
+$('pk').innerHTML=K('Cadastros completos',D.length-u,pc(D.length-u,D.length)+' sem pendência','#08aabe')+K('Registros com pendência',u,pc(u,D.length)+' dos castrados','#f5b400')+CK.map(([k,l])=>K(l,ck[k]||0,pc(ck[k]||0,D.length)+' dos castrados',(ck[k]||0)?'#ff7a45':'#3dbb8a').replace('<div class="k"','<div class="k'+(pk===k?' sel':'')+'" data-pk="'+k+'"')).join('')+K('Sem data válida (fora do painel)',sd,sd?'corrigir na planilha':'nenhum registro','#d62839');
+const L=penList();$('pcnt').textContent=L.length+' pendências'+(pk?' · '+CL[pk]:'');
+$('pb').innerHTML=L.map((p,i)=>`<tr style="animation-delay:${Math.min(i,20)*20}ms"><td data-l="Pendência" class="pn">${CL[p.k]}</td><td data-l="Animal"><b>${tc(p.x.a)}</b></td><td data-l="Tutor">${tc(p.x.t)||'—'}</td><td data-l="Espécie">${E(p.x)}</td><td data-l="Identificação" class="mono">${p.x.c||'—'}</td><td data-l="Data">${fd(p.x.d)}</td></tr>`).join('')||'<tr><td data-l="Resultado">Nenhuma pendência encontrada.</td></tr>';$('pf').value=pk}
+$('pq').oninput=penRender;$('pf').onchange=e=>{pk=e.target.value;penRender()};
+$('pk').addEventListener('click',e=>{const t=e.target.closest('[data-pk]');if(!t)return;pk=pk===t.dataset.pk?'':t.dataset.pk;penRender();fx()});
+$('pcsv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',s=['Pendência;Animal;Tutor;Espécie;Identificação;Data'].concat(penList().map(p=>[CL[p.k],tc(p.x.a),tc(p.x.t),E(p.x),p.x.c,fd(p.x.d)].map(q).join(';'))).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}));a.download='pendencias-cadastro-uvz.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+function stat(){const h=location.hostname;if(!h.endsWith('.github.io'))return;const o=h.split('.')[0],r=location.pathname.split('/')[1];if(!r)return;
+fetch(`https://api.github.com/repos/${o}/${r}/actions/workflows/atualizar.yml/runs?per_page=5&status=completed`).then(x=>x.json()).then(d=>{const w=(d.workflow_runs||[])[0];if(!w)return;
+const mi=(Date.now()-new Date(w.updated_at))/6e4,ag=mi<60?Math.max(1,Math.round(mi))+' min':mi<2880?Math.round(mi/60)+' h':Math.round(mi/1440)+' dias',ok=w.conclusion==='success',cls=!ok?'err':mi>360?'warn':'ok',st=$('st'),al=$('al');
+st.hidden=false;st.className='pill '+cls;st.textContent=(T.impresso?'Dados de '+T.impresso.slice(0,10)+' · ':'')+(ok?'verificado há '+ag:'falha na atualização há '+ag);
+if(cls!=='ok'){al.hidden=false;al.className='alert '+cls;al.textContent=ok?`A verificação automática não roda há ${ag}. Os dados podem estar desatualizados.`:`A última atualização automática falhou (há ${ag}). Os dados exibidos são os da última atualização bem-sucedida.`}}).catch(()=>{})}
+render();tutRender();repRender();penRender();stat()}
 function fx(){document.querySelectorAll('.kp>*,.in>*').forEach((e,i)=>e.style.animationDelay=i*70+'ms');
 document.querySelectorAll('.k b[data-n]').forEach(el=>{const n=parseFloat(el.dataset.n),d=+el.dataset.d,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1000),v=n*(1-Math.pow(1-p,3));el.textContent=v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(f)})(t0)});
 tips()}

@@ -48,9 +48,10 @@ for i in range(hdr+1, len(df)):
     k = tid.setdefault(ident, len(tid)+1) if ident else 0  # número anônimo do tutor (o CPF nunca sai daqui)
     rows.append(dict(k=k, a=s(r[col['ANIMAL']]), t=s(r[col['RESPONSÁVEL']]) if 'RESPONSÁVEL' in col else '', e=esp, c=s(r[col['IDENTIFICAÇÃO']]), d=iso, n=nota, ob=s(r[col['HOUVE ÓBITO']]).upper()=='SIM'))
 
+sd = sum(1 for x in rows if not x['d'])  # registros sem data válida (ficam fora do painel)
 rows = sorted([x for x in rows if x['d']], key=lambda x: x['a'].lower())
 rows.sort(key=lambda x: x['d'], reverse=True)
-out = dict(meta=dict(castrados=len(rows), impresso=imp[-1] if imp else ''), rows=rows)
+out = dict(meta=dict(castrados=len(rows), impresso=imp[-1] if imp else '', sem_data=sd), rows=rows)
 novo = json.dumps(out, ensure_ascii=False, separators=(',',':'))
 ant = open('data.json', encoding='utf-8').read() if os.path.exists('data.json') else ''
 if novo != ant or not os.path.exists('relatorio/relatorio-castracoes-uvz.pdf'):

@@ -37,6 +37,18 @@ def agregar(out):
     A['ob'] = sum(1 for x in R if x['ob'])
     return A
 
+def pendencias(R):
+    c = Counter(x['c'] for x in R if x['c']); d = Counter((x['a'].lower(), x['k'] or x['t'], x['d']) for x in R); L = []
+    for x in R:
+        if not x['c']: L.append(('Sem identificação (microchip)', x))
+        elif not re.fullmatch(r'\d{15}', x['c']): L.append(('Identificação fora do padrão de 15 dígitos', x))
+        if x['c'] and c[x['c']] > 1: L.append(('Identificação repetida em mais de um animal', x))
+        if not x['e']: L.append(('Espécie não informada', x))
+        if not x['t']: L.append(('Tutor não informado', x))
+        if x['ob'] and not x['n']: L.append(('Óbito sem descrição', x))
+        if d[(x['a'].lower(), x['k'] or x['t'], x['d'])] > 1: L.append(('Possível registro duplicado (mesmo animal, tutor e data)', x))
+    return sorted(L, key=lambda p: (p[0], -dd(p[1]['d']).toordinal()))
+
 def xlsx(A, R, path):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment
@@ -73,6 +85,7 @@ def xlsx(A, R, path):
           [[dd(x['d']), tc(x['a']), tc(x['t']), x['e'], 'Sim' if x['ob'] else 'Não', x['n']] for x in A['oc']], [14, 18, 34, 10, 8, 80], datas=(1,))
     folha('Animais', ['Animal', 'Tutor', 'Espécie', 'Identificação', 'Data', 'Ocorrência'],
           [[tc(x['a']), tc(x['t']), x['e'] or 'Não informado', x['c'], dd(x['d']), 'Óbito' if x['ob'] else ('Registrada' if x['n'] else '')] for x in R], [20, 36, 14, 20, 14, 14], datas=(5,))
+    folha('Pendências', ['Pendência', 'Animal', 'Tutor', 'Espécie', 'Identificação', 'Data'], [[k, tc(x['a']), tc(x['t']), x['e'] or 'Não informada', x['c'], dd(x['d'])] for k, x in pendencias(R)], [48, 20, 36, 14, 20, 14], datas=(6,))
     wb.save(path)
 
 def pdf(A, R, path, logo):
